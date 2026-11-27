@@ -19,6 +19,7 @@ const CartModal = ({ onCheckoutSuccess }) => {
   const { actionLoading } = useSelector((state) => state.parts);
 
   const totalAmount = items.reduce((sum, item) => sum + item.price * item.cartQty, 0);
+  const totalCount = items.reduce((sum, item) => sum + item.cartQty, 0);
 
   const handleClose = () => {
     if (actionLoading) return;
@@ -34,7 +35,19 @@ const CartModal = ({ onCheckoutSuccess }) => {
 
   return (
     <Dialog open={isOpen} onClose={handleClose} fullWidth maxWidth="sm">
-      <DialogTitle>Корзина покупок</DialogTitle>
+      <DialogTitle sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <span>Корзина покупок {totalCount > 0 ? `(${totalCount} шт.)` : ''}</span>
+        {items.length > 0 && (
+          <Button
+            size="small"
+            color="error"
+            disabled={actionLoading}
+            onClick={() => dispatch(clearCart())}
+          >
+            Очистить
+          </Button>
+        )}
+      </DialogTitle>
       <DialogContent dividers>
         {items.length === 0 ? (
           <Typography color="text.secondary" align="center" sx={{ py: 4 }}>
