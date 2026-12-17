@@ -36,7 +36,7 @@ export const partsAPI = {
 
 export const authAPI = {
   login: (username, password) => new Promise((res, rej) => setTimeout(() => {
-    if (username.trim() === 'admin' && password === '1234') res({ name: username.trim() });
+    if (username.trim() === '1111' && password === '1111') res({ name: username.trim() });
     else rej(new Error("Неверный логин или пароль"));
   }, 500))
 };
